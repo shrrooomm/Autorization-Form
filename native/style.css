@@ -6,6 +6,8 @@
 
 body {
     min-height: 100vh;
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     font-family: Arial, sans-serif;
@@ -82,7 +84,7 @@ h2 {
     background-color: #FFFFFF;
     border: 1px solid #94A3B8;
     border-radius: 10px;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .form-group input::placeholder {
@@ -94,11 +96,26 @@ h2 {
     border-color: #2563EB;
 }
 
+.form-group input:user-invalid {
+    border-color: #DC2626;
+    background-color: #FEF2F2;
+}
+
 input:focus-visible,
 button:focus-visible,
 a:focus-visible {
     outline: 2px solid #2563EB;
     outline-offset: 3px;
+}
+
+.error-message {
+    display: none;
+    font-size: 13px;
+    color: #B91C1C;
+}
+
+.form-group input:user-invalid + .error-message {
+    display: block;
 }
 
 .login-button {
@@ -207,3 +224,41 @@ footer nav {
     margin-top: 10px;
     column-gap: 30px;
 }
+
+.clouds {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.cloud {
+    position: absolute;
+    left: 0;
+    top: var(--top);
+    width: var(--size);
+    aspect-ratio: 240 / 110;
+    background-image: url("images/cloud.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+    animation: move-cloud var(--speed) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes move-cloud {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100vw);
+    }
+}
+
+/* @media (prefers-reduced-motion: reduce) {
+    .cloud {
+        animation-play-state: paused;
+    }
+} */

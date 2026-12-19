@@ -7,6 +7,26 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="clouds" aria-hidden="true">
+        <div class="cloud" style="--top: 5%;  --size: 180px; --speed: 55s; --delay: -10s;"></div>
+        <div class="cloud" style="--top: 12%; --size: 120px; --speed: 75s; --delay: -58s;"></div>
+        <div class="cloud" style="--top: 20%; --size: 250px; --speed: 42s; --delay: -15s;"></div>
+        <div class="cloud" style="--top: 28%; --size: 150px; --speed: 65s; --delay: -52s;"></div>
+        <div class="cloud" style="--top: 36%; --size: 100px; --speed: 80s; --delay: -20s;"></div>
+        <div class="cloud" style="--top: 43%; --size: 230px; --speed: 45s; --delay: -38s;"></div>
+        <div class="cloud" style="--top: 51%; --size: 160px; --speed: 60s; --delay: -12s;"></div>
+        <div class="cloud" style="--top: 58%; --size: 260px; --speed: 40s; --delay: -28s;"></div>
+        <div class="cloud" style="--top: 66%; --size: 130px; --speed: 70s; --delay: -48s;"></div>
+        <div class="cloud" style="--top: 73%; --size: 190px; --speed: 50s; --delay: -16s;"></div>
+        <div class="cloud" style="--top: 81%; --size: 110px; --speed: 85s; --delay: -65s;"></div>
+        <div class="cloud" style="--top: 87%; --size: 220px; --speed: 48s; --delay: -8s;"></div>
+        <div class="cloud" style="--top: 3%;  --size: 140px; --speed: 68s; --delay: -43s;"></div>
+        <div class="cloud" style="--top: 16%; --size: 200px; --speed: 48s; --delay: -44s;"></div>
+        <div class="cloud" style="--top: 32%; --size: 170px; --speed: 58s; --delay: -21s;"></div>
+        <div class="cloud" style="--top: 55%; --size: 120px; --speed: 78s; --delay: -36s;"></div>
+        <div class="cloud" style="--top: 76%; --size: 240px; --speed: 43s; --delay: -37s;"></div>
+    </div>
+
     <header>
         <h1>Форма авторизации</h1>
     </header>
@@ -18,7 +38,7 @@
             <div class="form-group">
                 <label for="email">
                     Логин (email):
-                    <span class="required-text"aria-hidden="true">
+                    <span class="required-text" aria-hidden="true">
                         обязательное поле
                     </span>
                 </label>
@@ -30,12 +50,16 @@
                     autocomplete="username"
                     required
                     >
+                
+                    <p class="error-message" id="email-error">
+                        Введите электронную почту в формате example@mail.ru
+                    </p>
             </div>
             
             <div class="form-group">
                 <label for="password">
                     Пароль:
-                    <span class="required-text"aria-hidden="true">
+                    <span class="required-text" aria-hidden="true">
                         обязательное поле
                     </span>
                 </label>
@@ -43,10 +67,15 @@
                     type="password"
                     id="password"
                     name="password"
-                    placeholder="Введите пароль"
+                    placeholder="Введите пароль (не менее 8 символов)"
                     autocomplete="current-password"
+                    minlength="8"
                     required
                     >
+                
+                <p class="error-message" id="password-error">
+                    Введите пароль длиной не менее 8 символов
+                </p>
             </div>
 
             <button type="submit" class="login-button">Войти</button>
@@ -67,7 +96,7 @@
                     <img src="icons/github.svg" alt="" width="20" height="20">
                     GitHub
                 </button>
-                <button type="button" aria-label="Вход через Apple">
+                <button type="button" aria-label="Вход через Apple ID">
                     <img src="icons/apple.svg" alt="" width="20" height="20">
                     Apple ID
                 </button>
