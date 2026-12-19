@@ -14,17 +14,10 @@
     <main>
         <form id="login-form" method="post" aria-labelledby="login-title">
             <h2 id="login-title">Вход</h2>
-            <div class="social-buttons">
-                <button type="button">Войти через Google</button>
-                <button type="button">Войти через GitHub</button>
-                <button type="button">Войти через Apple ID</button>
-            </div>
-
-            <p class="divider">или</p>
 
             <div class="form-group">
                 <label for="email">
-                    Электронная почта<span aria-hidden="true">*</span>
+                    Логин (email): <span aria-hidden="true">*</span>
                 </label>
                 <input
                     type="email"
@@ -38,7 +31,7 @@
             
             <div class="form-group">
                 <label for="password">
-                    Пароль<span aria-hidden="true">*</span>
+                    Пароль: <span aria-hidden="true">*</span>
                 </label>
                 <input
                     type="password"
@@ -52,12 +45,20 @@
 
             <p class="required-note">* — обязательные поля</p>
 
+            <button type="submit" class="login-button">Войти</button>
+
             <div class="remember-login">
                 <input type="checkbox" id="remember" name="remember">
                 <label for="remember">Сохранить сессию</label>
             </div>
 
-            <button type="submit" class="login-button">Войти</button>
+            <p class="divider">или</p>
+
+            <div class="social-buttons">
+                <button type="button">Google</button>
+                <button type="button">GitHub</button>
+                <button type="button">Apple ID</button>
+            </div>
         </form>
     </main>
     
