@@ -17,7 +17,10 @@
 
             <div class="form-group">
                 <label for="email">
-                    Логин (email): <span aria-hidden="true">*</span>
+                    Логин (email):
+                    <span class="required-text"aria-hidden="true">
+                        обязательное поле
+                    </span>
                 </label>
                 <input
                     type="email"
@@ -31,7 +34,10 @@
             
             <div class="form-group">
                 <label for="password">
-                    Пароль: <span aria-hidden="true">*</span>
+                    Пароль:
+                    <span class="required-text"aria-hidden="true">
+                        обязательное поле
+                    </span>
                 </label>
                 <input
                     type="password"
@@ -43,8 +49,6 @@
                     >
             </div>
 
-            <p class="required-note">* — обязательные поля</p>
-
             <button type="submit" class="login-button">Войти</button>
 
             <div class="remember-login">
@@ -55,9 +59,18 @@
             <p class="divider">или</p>
 
             <div class="social-buttons">
-                <button type="button">Google</button>
-                <button type="button">GitHub</button>
-                <button type="button">Apple ID</button>
+                <button type="button" aria-label="Вход через Google">
+                    <img src="icons/google.svg" alt="" width="20" height="20">
+                    Google
+                </button>
+                <button type="button" aria-label="Вход через GitHub">
+                    <img src="icons/github.svg" alt="" width="20" height="20">
+                    GitHub
+                </button>
+                <button type="button" aria-label="Вход через Apple">
+                    <img src="icons/apple.svg" alt="" width="20" height="20">
+                    Apple ID
+                </button>
             </div>
         </form>
     </main>
@@ -65,7 +78,7 @@
     <footer>
         <p>
             <strong>Форма авторизации © 2026</strong>
-            Никакие права не защищены
+            <span>Никакие права не защищены</span>
         </p>
 
         <nav aria-label="Ссылки на ресурсы">
