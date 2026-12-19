@@ -8,12 +8,11 @@
 <body>
     <header>
         <h1>Форма авторизации</h1>
-        <hr>
     </header>
 
     <main>
-        <form id = "login-form" method="post">
-            <h2>Вход</h2>
+        <form id="login-form" method="post" aria-labelledby="login-title">
+            <h2 id="login-title">Вход</h2>
             <div class="social-buttons">
                 <button type="button">Войти через Google</button>
                 <button type="button">Войти через GitHub</button>
@@ -23,31 +22,47 @@
             <p class="divider">или</p>
 
             <div class="form-group">
-                <label for="email">Логин</label>
+                <label for="email">
+                    Электронная почта<span aria-hidden="true">*</span>
+                </label>
                 <input
                     type="email"
                     id="email"
                     name="email"
                     placeholder="example@gmail.com"
+                    autocomplete="username"
                     required
                     >
             </div>
             
             <div class="form-group">
-                <label for="password">Пароль</label>
+                <label for="password">
+                    Пароль<span aria-hidden="true">*</span>
+                </label>
                 <input
                     type="password"
                     id="password"
                     name="password"
                     placeholder="Введите пароль"
+                    autocomplete="current-password"
                     required
                     >
+            </div>
+
+            <p class="required-note">* — обязательные поля</p>
+
+            <div class="remember-login">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Сохранить сессию</label>
+            </div>
+
+            <button type="submit" class="login-button">Войти</button>
         </form>
     </main>
     
     <footer>
         <p>
-            <strong>Authorization form © 2026</strong>
+            <strong>Форма авторизации © 2026</strong>
             Никакие права не защищены
         </p>
 
