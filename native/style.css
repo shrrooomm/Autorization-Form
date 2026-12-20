@@ -273,6 +273,34 @@ footer a:hover {
     animation-delay: var(--delay);
 }
 
+.flying-object {
+    position: absolute;
+    top: 0;
+    width: 90px;
+    height: auto;
+    max-height: 160px;
+    object-fit: contain;
+    translate: -50% 0;
+    transform: translateY(-100%);
+    animation: fly-down 48s linear infinite;
+}
+
+.secret-photo {
+    left: calc(75% + 100px);
+    width: 120px;
+    animation-delay: 3s;
+}
+
+.balloon-left {
+    left: calc(25% - 100px);
+    animation-delay: 13s;
+}
+
+.balloon-right {
+    left: calc(75% + 100px);
+    animation-delay: 23s;
+}
+
 @keyframes move-cloud {
     from {
         transform: translateX(-100%);
@@ -288,3 +316,41 @@ footer a:hover {
         animation-play-state: paused;
     }
 } */
+
+@keyframes fly-down {
+    0% {
+        top: 0;
+        transform: translate(-0px, -100%) rotate(0deg);
+    }
+
+    6% {
+        top: 24%;
+        transform: translate(20px, -76%) rotate(5deg);
+    }
+
+    12% {
+        top: 48%;
+        transform: translate(-15px, -52%) rotate(-5deg);
+    }
+
+    18% {
+        top: 72%;
+        transform: translate(20px, -28%) rotate(5deg);
+    }
+
+    25% {
+        top: 100%;
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        top: 100%;
+        transform: translate(0, 0) rotate(0deg);
+    }
+}
+
+@media (max-width: 799px) {
+    .flying-object {
+        display: none;
+    }
+}
