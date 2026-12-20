@@ -56,26 +56,51 @@ const checkCredentials = (email, password) => {
 };
 
 function clearAuthData() {
-  localStorage.removeItem(AUTH_STORAGE_KEY);
-  sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    try {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch (error) {
+        console.warn("Не удалось очистить localStorage:", error);
+    }
+
+    try {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch (error) {
+        console.warn("Не удалось очистить sessionStorage:", error);
+    }
 }
 
 function saveAuthData(email, remember) {
-  clearAuthData();
+    clearAuthData();
 
-  const storage = remember ? localStorage : sessionStorage;
+    try {
+        const storage = remember ? localStorage : sessionStorage;
 
-  storage.setItem(AUTH_STORAGE_KEY, email);
+        storage.setItem(AUTH_STORAGE_KEY, email);
+    } catch (error) {
+        console.warn("Не удалось сохранить состояние входа:", error);
+    }
 }
 
 function restoreAuthData() {
-  const savedEmail =
-    localStorage.getItem(AUTH_STORAGE_KEY) ??
-    sessionStorage.getItem(AUTH_STORAGE_KEY);
+    let savedEmail = null;
 
-  if (savedEmail === TEST_USER.email) {
-    showUserCard(savedEmail);
-  }
+    try {
+        savedEmail = localStorage.getItem(AUTH_STORAGE_KEY);
+    } catch (error) {
+        console.warn("Не удалось прочитать localStorage:", error);
+    }
+
+    if (savedEmail === null) {
+        try {
+            savedEmail = sessionStorage.getItem(AUTH_STORAGE_KEY);
+        } catch (error) {
+            console.warn("Не удалось прочитать sessionStorage:", error);
+        }
+    }
+
+    if (savedEmail === TEST_USER.email) {
+        showUserCard(savedEmail);
+    }
 }
 
 const setPasswordVisibility = (isVisible) => {
@@ -120,9 +145,7 @@ function showUserCard(email) {
     userTitle.focus();
 }
 
-function handleLogout() {
-    clearAuthData();
-
+function showLoginForm() {
     userCard.hidden = true;
     loginForm.hidden = false;
 
@@ -138,6 +161,40 @@ function handleLogout() {
     showError(passwordInput, passwordError, "");
 
     emailInput.focus();
+}
+
+function handleLogout() {
+    clearAuthData();
+    showLoginForm();
+}
+
+function handleStorageChange(event) {
+    if (event.key !== AUTH_STORAGE_KEY && event.key !== null) {
+        return;
+    }
+
+    let savedEmail;
+
+    try {
+        if (event.storageArea !== localStorage) {
+            return;
+        }
+
+        savedEmail =
+            localStorage.getItem(AUTH_STORAGE_KEY) ??
+            sessionStorage.getItem(AUTH_STORAGE_KEY);
+    } catch (error) {
+        console.warn("Не удалось синхронизировать состояние входа:", error);
+        return;
+    }
+
+    if (savedEmail === TEST_USER.email) {
+        if (userCard.hidden) {
+            showUserCard(savedEmail);
+        }
+    } else if (loginForm.hidden) {
+        showLoginForm();
+    }
 }
 
 const showError = (input, errorElement, message) => {
@@ -241,5 +298,7 @@ togglePasswordButton.addEventListener("blur", (event) => {
 window.addEventListener("blur", () => {
     setCapsLockWarning(false);
 });
+
+window.addEventListener("storage", handleStorageChange);
 
 restoreAuthData();
