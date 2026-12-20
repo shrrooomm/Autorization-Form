@@ -21,6 +21,8 @@ const TEST_USER = {
     password: "JavaScript123",
 };
 
+const AUTH_STORAGE_KEY = "authEmail";
+
 loginForm.noValidate = true;
 
 const validateEmail = (email, typeMismatch = false) => {
@@ -52,6 +54,29 @@ const validatePassword = (password, minLength) => {
 const checkCredentials = (email, password) => {
     return email === TEST_USER.email && password === TEST_USER.password;
 };
+
+function clearAuthData() {
+  localStorage.removeItem(AUTH_STORAGE_KEY);
+  sessionStorage.removeItem(AUTH_STORAGE_KEY);
+}
+
+function saveAuthData(email, remember) {
+  clearAuthData();
+
+  const storage = remember ? localStorage : sessionStorage;
+
+  storage.setItem(AUTH_STORAGE_KEY, email);
+}
+
+function restoreAuthData() {
+  const savedEmail =
+    localStorage.getItem(AUTH_STORAGE_KEY) ??
+    sessionStorage.getItem(AUTH_STORAGE_KEY);
+
+  if (savedEmail === TEST_USER.email) {
+    showUserCard(savedEmail);
+  }
+}
 
 const setPasswordVisibility = (isVisible) => {
     passwordInput.type = isVisible ? "text" : "password";
@@ -96,6 +121,8 @@ function showUserCard(email) {
 }
 
 function handleLogout() {
+    clearAuthData();
+
     userCard.hidden = true;
     loginForm.hidden = false;
 
@@ -167,6 +194,7 @@ function handleLogin(event) {
         authError.textContent = "Неверная электронная почта или пароль";
         return;
     }
+    saveAuthData(email, rememberCheckbox.checked);
     showUserCard(email);
 }
 
@@ -213,3 +241,5 @@ togglePasswordButton.addEventListener("blur", (event) => {
 window.addEventListener("blur", () => {
     setCapsLockWarning(false);
 });
+
+restoreAuthData();
