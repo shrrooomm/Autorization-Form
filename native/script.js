@@ -3,6 +3,9 @@ const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const rememberCheckbox = document.getElementById("remember");
 
+const togglePasswordButton = document.getElementById("toggle-password");
+const capsLockWarning = document.getElementById("caps-lock-warning");
+
 const emailError = document.getElementById("email-error");
 const passwordError = document.getElementById("password-error");
 
@@ -20,14 +23,14 @@ const TEST_USER = {
 
 loginForm.noValidate = true;
 
-const validateEmail = (email) => {
+const validateEmail = (email, typeMismatch = false) => {
     if (!email) {
         return "Введите электронную почту";
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailPattern.test(email)) {
+    if (typeMismatch || !emailPattern.test(email)) {
         return "Введите электронную почту в формате example@mail.ru";
     }
 
@@ -50,8 +53,40 @@ const checkCredentials = (email, password) => {
     return email === TEST_USER.email && password === TEST_USER.password;
 };
 
+const setPasswordVisibility = (isVisible) => {
+    passwordInput.type = isVisible ? "text" : "password";
+
+    togglePasswordButton.setAttribute(
+        "aria-label",
+        isVisible ? "Скрыть пароль" : "Показать пароль"
+    );
+};
+
+function handlePasswordToggle() {
+    const isHidden = passwordInput.type === "password";
+
+    setPasswordVisibility(isHidden);
+}
+
+const setCapsLockWarning = (isEnabled) => {
+    const message = isEnabled ? "Включён Caps Lock" : "";
+
+    if (capsLockWarning.textContent !== message) {
+        capsLockWarning.textContent = message;
+    }
+};
+
+function handleCapsLock(event) {
+    const isCapsLockEnabled = event.getModifierState("CapsLock");
+
+    setCapsLockWarning(isCapsLockEnabled);
+}
+
 function showUserCard(email) {
     userEmail.textContent = email;
+
+    setPasswordVisibility(false);
+    setCapsLockWarning(false);
 
     loginForm.hidden = true;
     userCard.hidden = false;
@@ -68,6 +103,9 @@ function handleLogout() {
     authError.textContent = "";
 
     loginForm.reset();
+
+    setPasswordVisibility(false);
+    setCapsLockWarning(false);
 
     showError(emailInput, emailError, "");
     showError(passwordInput, passwordError, "");
@@ -133,7 +171,13 @@ function handleLogin(event) {
 }
 
 emailInput.addEventListener("blur", validateEmailField);
-passwordInput.addEventListener("blur", validatePasswordField);
+passwordInput.addEventListener("blur", (event) => {
+    setCapsLockWarning(false);
+
+    if (event.relatedTarget !== togglePasswordButton) {
+        validatePasswordField();
+    }
+});
 
 emailInput.addEventListener("input", () => {
     authError.textContent = "";
@@ -154,3 +198,18 @@ passwordInput.addEventListener("input", () => {
 loginForm.addEventListener("submit", handleLogin);
 
 logoutButton.addEventListener("click", handleLogout);
+
+togglePasswordButton.addEventListener("click", handlePasswordToggle);
+
+passwordInput.addEventListener("keydown", handleCapsLock);
+passwordInput.addEventListener("keyup", handleCapsLock);
+
+togglePasswordButton.addEventListener("blur", (event) => {
+    if (event.relatedTarget !== passwordInput) {
+        validatePasswordField();
+    }
+});
+
+window.addEventListener("blur", () => {
+    setCapsLockWarning(false);
+});
