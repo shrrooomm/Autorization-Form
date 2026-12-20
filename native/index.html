@@ -83,6 +83,7 @@
                 </p>
             </div>
 
+            <p class="auth-error" id="auth-error" role="alert"></p>
             <button type="submit" class="login-button">Войти</button>
 
             <div class="remember-login">
@@ -107,6 +108,16 @@
                 </button>
             </div>
         </form>
+
+        <section id="user-card" aria-labelledby="user-title" hidden>
+            <h2 id="user-title" tabindex="-1">Добро пожаловать!</h2>
+            <p>Вы успешно вошли в аккаунт</p>
+            <p class="user-email" id="user-email"></p>
+            <button type="button" class="logout-button" id="logout-button">
+                Выйти
+            </button>
+        </section>
+        
     </main>
     
     <footer>

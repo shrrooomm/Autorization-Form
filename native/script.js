@@ -6,6 +6,18 @@ const rememberCheckbox = document.getElementById("remember");
 const emailError = document.getElementById("email-error");
 const passwordError = document.getElementById("password-error");
 
+const authError = document.getElementById("auth-error");
+
+const userCard = document.getElementById("user-card");
+const userTitle = document.getElementById("user-title");
+const userEmail = document.getElementById("user-email");
+const logoutButton = document.getElementById("logout-button");
+
+const TEST_USER = {
+    email: "volkov@gmail.com",
+    password: "JavaScript123",
+};
+
 loginForm.noValidate = true;
 
 const validateEmail = (email) => {
@@ -33,6 +45,35 @@ const validatePassword = (password, minLength) => {
 
     return "";
 };
+
+const checkCredentials = (email, password) => {
+    return email === TEST_USER.email && password === TEST_USER.password;
+};
+
+function showUserCard(email) {
+    userEmail.textContent = email;
+
+    loginForm.hidden = true;
+    userCard.hidden = false;
+
+    loginForm.reset();
+    userTitle.focus();
+}
+
+function handleLogout() {
+    userCard.hidden = true;
+    loginForm.hidden = false;
+
+    userEmail.textContent = "";
+    authError.textContent = "";
+
+    loginForm.reset();
+
+    showError(emailInput, emailError, "");
+    showError(passwordInput, passwordError, "");
+
+    emailInput.focus();
+}
 
 const showError = (input, errorElement, message) => {
     errorElement.textContent = message;
@@ -66,6 +107,8 @@ const validatePasswordField = () => {
 
 function handleLogin(event) {
     event.preventDefault();
+    authError.textContent = "";
+
     const isEmailValid = validateEmailField();
     const isPasswordValid = validatePasswordField();
 
@@ -78,24 +121,36 @@ function handleLogin(event) {
 
         return;
     }
-    const remember = rememberCheckbox.checked;
-    console.log("Валидация успешно пройдена");
-    console.log("Сохранить сессию:", remember);
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!checkCredentials(email, password)) {
+        authError.textContent = "Неверная электронная почта или пароль";
+        return;
+    }
+    showUserCard(email);
 }
 
 emailInput.addEventListener("blur", validateEmailField);
 passwordInput.addEventListener("blur", validatePasswordField);
 
 emailInput.addEventListener("input", () => {
+    authError.textContent = "";
+
     if (emailInput.hasAttribute("aria-invalid")) {
         validateEmailField();
     }
 });
 
 passwordInput.addEventListener("input", () => {
+    authError.textContent = "";
+
     if (passwordInput.hasAttribute("aria-invalid")) {
         validatePasswordField();
     }
 });
 
 loginForm.addEventListener("submit", handleLogin);
+
+logoutButton.addEventListener("click", handleLogout);

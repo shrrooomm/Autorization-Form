@@ -42,7 +42,7 @@ main {
     padding: 24px;
 }
 
-#login-form {
+#login-form, #user-card {
     width: 100%;
     max-width: 400px;
     display: flex;
@@ -53,6 +53,26 @@ main {
     border: 1px solid #000000;
     border-radius: 20px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+#login-form[hidden],
+#user-card[hidden] {
+    display: none;
+}
+
+#user-card {
+    text-align: center;
+}
+
+#user-card p {
+    line-height: 1.5;
+}
+
+.user-email {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1D4ED8;
+    overflow-wrap: anywhere;
 }
 
 h2 {
@@ -123,12 +143,34 @@ a:focus-visible {
     color: #B91C1C;
 }
 
+.auth-error {
+    font-size: 14px;
+    color: #B91C1C;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.auth-error:not(:empty) {
+    padding: 12px;
+    background-color: #FEF2F2;
+    border: 1px solid #DC2626;
+    border-radius: 10px;
+}
+
+.auth-error:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
 form:not([novalidate]) .form-group input:user-invalid + .error-message,
 .form-group input[aria-invalid="true"] + .error-message {
     display: block;
 }
 
-.login-button {
+.login-button, .logout-button {
     width: 100%;
     padding: 12px 16px;
     background-color: #2563EB;
@@ -142,11 +184,11 @@ form:not([novalidate]) .form-group input:user-invalid + .error-message,
     transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.login-button:hover {
+.login-button:hover, .logout-button:hover {
     background-color: #1D4ED8;
 }
 
-.login-button:active {
+.login-button:active, .logout-button:active {
     background-color: #1E40AF;
     transform: scale(0.98);
 }
@@ -396,7 +438,7 @@ footer a:hover {
         padding: 16px;
     }
 
-    #login-form {
+    #login-form, #user-card {
         padding: 24px 20px;
         gap: 14px;
     }
@@ -453,7 +495,7 @@ footer a:hover {
         padding: 12px;
     }
 
-    #login-form {
+    #login-form, #user-card {
         padding: 20px 12px;
         gap: 12px;
     }
@@ -504,6 +546,7 @@ footer a:hover {
 
     .form-group input,
     .login-button,
+    .logout-button,
     .social-buttons button,
     input[type="checkbox"],
     input[type="checkbox"]::before,
@@ -512,6 +555,7 @@ footer a:hover {
     }
 
     .login-button:active,
+    .logout-button:active,
     .social-buttons button:active,
     input[type="checkbox"]:active {
         transform: none;
