@@ -1,24 +1,42 @@
-const loginForm = document.getElementById("login-form");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const rememberCheckbox = document.getElementById("remember");
+function getRequiredElement<T extends HTMLElement>(
+    id: string,
+    elementType: new () => T
+): T {
+    const element = document.getElementById(id);
 
-const togglePasswordButton = document.getElementById("toggle-password");
-const capsLockWarning = document.getElementById("caps-lock-warning");
+    if (!(element instanceof elementType)) {
+        throw new Error(`Элемент с id="${id}" не найден или имеет неверный тип`);
+    }
 
-const emailError = document.getElementById("email-error");
-const passwordError = document.getElementById("password-error");
+    return element;
+}
 
-const authError = document.getElementById("auth-error");
+const loginForm = getRequiredElement("login-form", HTMLFormElement);
+const emailInput = getRequiredElement("email", HTMLInputElement);
+const passwordInput = getRequiredElement("password", HTMLInputElement);
+const rememberCheckbox = getRequiredElement("remember", HTMLInputElement);
 
-const userCard = document.getElementById("user-card");
-const userTitle = document.getElementById("user-title");
-const userEmail = document.getElementById("user-email");
-const logoutButton = document.getElementById("logout-button");
+const togglePasswordButton = getRequiredElement("toggle-password", HTMLButtonElement);
+const capsLockWarning = getRequiredElement("caps-lock-warning", HTMLParagraphElement);
 
-const fireworks = document.getElementById("fireworks");
+const emailError = getRequiredElement("email-error", HTMLParagraphElement);
+const passwordError = getRequiredElement("password-error", HTMLParagraphElement);
 
-const TEST_USER = {
+const authError = getRequiredElement("auth-error", HTMLParagraphElement);
+
+const userCard = getRequiredElement("user-card", HTMLElement);
+const userTitle = getRequiredElement("user-title", HTMLHeadingElement);
+const userEmail = getRequiredElement("user-email", HTMLParagraphElement);
+const logoutButton = getRequiredElement("logout-button", HTMLButtonElement);
+
+const fireworks = getRequiredElement("fireworks", HTMLDivElement);
+
+interface UserCredentials {
+    email: string;
+    password: string;
+}
+
+const TEST_USER: UserCredentials = {
     email: "volkov@gmail.com",
     password: "JavaScript123",
 };
@@ -45,7 +63,7 @@ const fireworksMedia = window.matchMedia(
 
 loginForm.noValidate = true;
 
-const validateEmail = (email, typeMismatch = false) => {
+const validateEmail = (email: string, typeMismatch = false): string => {
     if (!email) {
         return "Введите электронную почту";
     }
@@ -59,7 +77,7 @@ const validateEmail = (email, typeMismatch = false) => {
     return "";
 };
 
-const validatePassword = (password, minLength) => {
+const validatePassword = (password: string, minLength: number): string => {
     if (!password) {
         return "Введите пароль";
     }
@@ -71,7 +89,7 @@ const validatePassword = (password, minLength) => {
     return "";
 };
 
-const checkCredentials = (email, password) => {
+const checkCredentials = (email: string, password: string): boolean => {
     return email === TEST_USER.email && password === TEST_USER.password;
 };
 
@@ -89,7 +107,7 @@ function clearAuthData() {
     }
 }
 
-function saveAuthData(email, remember) {
+function saveAuthData(email: string, remember: boolean): void {
     clearAuthData();
 
     try {
@@ -123,7 +141,7 @@ function restoreAuthData() {
     }
 }
 
-const setPasswordVisibility = (isVisible) => {
+const setPasswordVisibility = (isVisible: boolean): void => {
     passwordInput.type = isVisible ? "text" : "password";
 
     togglePasswordButton.setAttribute(
@@ -138,7 +156,7 @@ function handlePasswordToggle() {
     setPasswordVisibility(isHidden);
 }
 
-const setCapsLockWarning = (isEnabled) => {
+const setCapsLockWarning = (isEnabled: boolean): void => {
     const message = isEnabled ? "Включён Caps Lock" : "";
 
     if (capsLockWarning.textContent !== message) {
@@ -146,13 +164,13 @@ const setCapsLockWarning = (isEnabled) => {
     }
 };
 
-function handleCapsLock(event) {
+function handleCapsLock(event: KeyboardEvent): void {
     const isCapsLockEnabled = event.getModifierState("CapsLock");
 
     setCapsLockWarning(isCapsLockEnabled);
 }
 
-function showUserCard(email) {
+function showUserCard(email: string): void {
     userEmail.textContent = email;
 
     setPasswordVisibility(false);
@@ -188,7 +206,7 @@ function handleLogout() {
     showLoginForm();
 }
 
-function handleStorageChange(event) {
+function handleStorageChange(event: StorageEvent): void {
     if (event.key !== AUTH_STORAGE_KEY && event.key !== null) {
         return;
     }
@@ -217,7 +235,11 @@ function handleStorageChange(event) {
     }
 }
 
-const showError = (input, errorElement, message) => {
+const showError = (
+    input: HTMLInputElement,
+    errorElement: HTMLParagraphElement,
+    message: string
+): void => {
     errorElement.textContent = message;
 
     if (message) {
@@ -247,7 +269,7 @@ const validatePasswordField = () => {
     return !message;
 };
 
-function handleLogin(event) {
+function handleLogin(event: SubmitEvent): void {
     event.preventDefault();
     authError.textContent = "";
 
@@ -275,11 +297,11 @@ function handleLogin(event) {
     showUserCard(email);
 }
 
-const getRandomNumber = (min, max) => {
+const getRandomNumber = (min: number, max: number): number => {
     return Math.random() * (max - min) + min;
 };
 
-function createFirework(x, y) {
+function createFirework(x: number, y: number): void {
     for (let i = 0; i < PARTICLE_COUNT; i++) {
         const particle = document.createElement("div");
 
@@ -291,7 +313,7 @@ function createFirework(x, y) {
         const duration = getRandomNumber(800, 1500);
 
         const colorIndex = Math.floor(Math.random() * FIREWORK_COLORS.length);
-        const color = FIREWORK_COLORS[colorIndex];
+        const color = FIREWORK_COLORS[colorIndex] ?? "#FFFFFF";
 
         const offsetX = Math.cos(angle) * distance;
         const offsetY = Math.sin(angle) * distance;
