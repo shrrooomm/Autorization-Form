@@ -40,6 +40,7 @@ main {
     justify-content: center;
     align-items: center;
     padding: 24px;
+    position: relative;
 }
 
 #login-form, #user-card {
@@ -451,6 +452,18 @@ footer a:hover {
     animation-delay: 13s;
 }
 
+.fireworks {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.firework-particle {
+    position: absolute;
+    border-radius: 50%;
+}
+
 @keyframes move-cloud {
     from {
         transform: translateX(-100%);
@@ -489,7 +502,7 @@ footer a:hover {
 }
 
 @media (max-width: 799px) {
-    .flying-object {
+    .flying-object, .fireworks {
         display: none;
     }
 }
@@ -635,6 +648,10 @@ footer a:hover {
     .password-wrapper input[type="text"] + .toggle-password::before {
         content: "Скрыть";
     }
+
+    .fireworks {
+    display: none;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -642,7 +659,7 @@ footer a:hover {
         animation-play-state: paused;
     }
 
-    .flying-object {
+    .flying-object, .fireworks {
         display: none;
     }
 

@@ -16,12 +16,32 @@ const userTitle = document.getElementById("user-title");
 const userEmail = document.getElementById("user-email");
 const logoutButton = document.getElementById("logout-button");
 
+const fireworks = document.getElementById("fireworks");
+
 const TEST_USER = {
     email: "volkov@gmail.com",
     password: "JavaScript123",
 };
 
 const AUTH_STORAGE_KEY = "authEmail";
+
+const FIREWORK_COLORS = [
+    "#FF1744",
+    "#FF9100",
+    "#FFEA00",
+    "#00E676",
+    "#00B0FF",
+    "#651FFF",
+    "#D500F9",
+    "#FF4081",
+];
+
+const FIREWORK_INTERVAL = 5000;
+const PARTICLE_COUNT = 40;
+
+const fireworksMedia = window.matchMedia(
+    "(min-width: 800px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)"
+);
 
 loginForm.noValidate = true;
 
@@ -255,6 +275,87 @@ function handleLogin(event) {
     showUserCard(email);
 }
 
+const getRandomNumber = (min, max) => {
+    return Math.random() * (max - min) + min;
+};
+
+function createFirework(x, y) {
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const particle = document.createElement("div");
+
+        particle.classList.add("firework-particle");
+
+        const size = getRandomNumber(4, 8);
+        const angle = getRandomNumber(0, Math.PI * 2);
+        const distance = getRandomNumber(40, 95);
+        const duration = getRandomNumber(800, 1500);
+
+        const colorIndex = Math.floor(Math.random() * FIREWORK_COLORS.length);
+        const color = FIREWORK_COLORS[colorIndex];
+
+        const offsetX = Math.cos(angle) * distance;
+        const offsetY = Math.sin(angle) * distance;
+
+        particle.style.left = `${x - size / 2}px`;
+        particle.style.top = `${y - size / 2}px`;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.backgroundColor = color;
+        particle.style.boxShadow = `0 0 6px ${color}`;
+
+        fireworks.append(particle);
+
+        const animation = particle.animate(
+            [
+                {
+                    transform: "translate(0, 0) scale(0.5)",
+                    opacity: 1,
+                },
+                {
+                    transform: `translate(${offsetX}px, ${offsetY}px) scale(1)`,
+                    opacity: 1,
+                    offset: 0.6,
+                },
+                {
+                    transform: `translate(${offsetX}px, ${offsetY + 30}px) scale(0)`,
+                    opacity: 0,
+                },
+            ],
+            {
+                duration,
+                easing: "ease-out",
+            }
+        );
+
+        animation.onfinish = () => {
+            particle.remove();
+        };
+    }
+}
+
+function launchFireworks() {
+    if (!fireworksMedia.matches || document.hidden) {
+        return;
+    }
+
+    const width = fireworks.clientWidth;
+    const height = fireworks.clientHeight;
+
+    const activeCard = loginForm.hidden ? userCard : loginForm;
+    const cardWidth = activeCard.offsetWidth;
+
+    const sideSpace = (width - cardWidth) / 2;
+
+    const leftX = sideSpace / 2;
+    const rightX = width - sideSpace / 2;
+
+    const leftY = height * getRandomNumber(0.35, 0.65);
+    const rightY = height * getRandomNumber(0.35, 0.65);
+
+    createFirework(leftX, leftY);
+    createFirework(rightX, rightY);
+}
+
 emailInput.addEventListener("blur", validateEmailField);
 passwordInput.addEventListener("blur", (event) => {
     setCapsLockWarning(false);
@@ -302,3 +403,7 @@ window.addEventListener("blur", () => {
 window.addEventListener("storage", handleStorageChange);
 
 restoreAuthData();
+
+launchFireworks();
+
+setInterval(launchFireworks, FIREWORK_INTERVAL);
