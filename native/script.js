@@ -6,16 +6,68 @@ const rememberCheckbox = document.getElementById("remember");
 const emailError = document.getElementById("email-error");
 const passwordError = document.getElementById("password-error");
 
+loginForm.noValidate = true;
+
+const validateEmail = (email) => {
+    if (!email) {
+        return "Введите электронную почту";
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        return "Введите электронную почту в формате example@mail.ru";
+    }
+
+    return "";
+};
+
+const validatePassword = (password, minLength) => {
+    if (!password) {
+        return "Введите пароль";
+    }
+
+    if (password.length < minLength) {
+        return `Пароль должен содержать не менее ${minLength} символов`;
+    }
+
+    return "";
+};
+
+const showError = (input, errorElement, message) => {
+    errorElement.textContent = message;
+
+    if (message) {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", errorElement.id);
+    } else {
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+    }
+};
+
 function handleLogin(event) {
     event.preventDefault();
-
     const email = emailInput.value.trim();
     const password = passwordInput.value;
     const remember = rememberCheckbox.checked;
 
-    console.log("Попытка входа");
-    console.log("Email заполнен:", email.length > 0);
-    console.log("Длина пароля:", password.length);
+    const emailMessage = validateEmail(email);
+    const passwordMessage = validatePassword(password, passwordInput.minLength);
+
+    showError(emailInput, emailError, emailMessage);
+    showError(passwordInput, passwordError, passwordMessage);
+
+    if (emailMessage || passwordMessage) {
+        if (emailMessage) {
+            emailInput.focus();
+        } else {
+            passwordInput.focus();
+        }
+
+        return;
+    }
+    console.log("Валидация успешно пройдена");
     console.log("Сохранить сессию:", remember);
 }
 
