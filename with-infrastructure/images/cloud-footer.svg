@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 150"
+     preserveAspectRatio="none">
+
+    <path
+        fill="#FFFFFF"
+        stroke="#000000"
+        stroke-width="1"
+        vector-effect="non-scaling-stroke"
+        transform="rotate(180 400 75)"
+        d="
+            M -2 -2
+            H 802
+            V 110
+            H 800
+            C 800 140 720 145 700 115
+            C 680 140 620 135 610 110
+            C 590 150 490 150 470 115
+            C 450 140 390 135 370 110
+            C 350 150 250 150 230 115
+            C 210 140 140 135 125 110
+            C 105 150 0 145 0 110
+            H -2
+            Z
+        "
+    />
+</svg>

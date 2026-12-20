@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 120 170">
+
+    <g stroke="#000000" stroke-width="1.5">
+        <line x1="42" y1="110" x2="48" y2="142"/>
+        <line x1="78" y1="110" x2="72" y2="142"/>
+    </g>
+
+    <path
+        d="M60 5
+           C25 5 5 28 5 55
+           C5 85 30 105 45 120
+           H75
+           C90 105 115 85 115 55
+           C115 28 95 5 60 5 Z"
+        fill="#ed3838"
+        stroke="#000000"
+        stroke-width="1.5"
+    />
+
+    <path
+        d="M60 5
+           C15 20 22 85 50 120
+           H70
+           C98 85 105 20 60 5 Z"
+        fill="#FFFFFF"
+        stroke="#000000"
+        stroke-width="1.5"
+    />
+
+    <path
+        d="M60 5
+           C42 25 45 90 56 120
+           H64
+           C75 90 78 25 60 5 Z"
+        fill="#ed3838"
+        stroke="#000000"
+        stroke-width="1.5"
+    />
+
+    <rect
+        x="44" y="119"
+        width="32" height="9"
+        rx="3"
+        fill="#64748B"
+        stroke="#000000"
+        stroke-width="1.5"
+    />
+
+    <rect
+        x="44" y="140"
+        width="32" height="23"
+        rx="4"
+        fill="#D9A066"
+        stroke="#000000"
+        stroke-width="1.5"
+    />
+
+    <rect
+        x="41" y="138"
+        width="38" height="6"
+        rx="2"
+        fill="#B7793F"
+        stroke="#000000"
+        stroke-width="1.5"
+    />
+</svg>
