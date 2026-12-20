@@ -46,20 +46,31 @@ const showError = (input, errorElement, message) => {
     }
 };
 
+const validateEmailField = () => {
+    const email = emailInput.value.trim();
+    const message = validateEmail(email, emailInput.validity.typeMismatch);
+
+    showError(emailInput, emailError, message);
+
+    return !message;
+};
+
+const validatePasswordField = () => {
+    const password = passwordInput.value;
+    const message = validatePassword(password, passwordInput.minLength);
+
+    showError(passwordInput, passwordError, message);
+
+    return !message;
+};
+
 function handleLogin(event) {
     event.preventDefault();
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    const remember = rememberCheckbox.checked;
+    const isEmailValid = validateEmailField();
+    const isPasswordValid = validatePasswordField();
 
-    const emailMessage = validateEmail(email);
-    const passwordMessage = validatePassword(password, passwordInput.minLength);
-
-    showError(emailInput, emailError, emailMessage);
-    showError(passwordInput, passwordError, passwordMessage);
-
-    if (emailMessage || passwordMessage) {
-        if (emailMessage) {
+    if (!isEmailValid || !isPasswordValid) {
+        if (!isEmailValid) {
             emailInput.focus();
         } else {
             passwordInput.focus();
@@ -67,8 +78,24 @@ function handleLogin(event) {
 
         return;
     }
+    const remember = rememberCheckbox.checked;
     console.log("Валидация успешно пройдена");
     console.log("Сохранить сессию:", remember);
 }
+
+emailInput.addEventListener("blur", validateEmailField);
+passwordInput.addEventListener("blur", validatePasswordField);
+
+emailInput.addEventListener("input", () => {
+    if (emailInput.hasAttribute("aria-invalid")) {
+        validateEmailField();
+    }
+});
+
+passwordInput.addEventListener("input", () => {
+    if (passwordInput.hasAttribute("aria-invalid")) {
+        validatePasswordField();
+    }
+});
 
 loginForm.addEventListener("submit", handleLogin);
