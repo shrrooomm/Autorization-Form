@@ -4,8 +4,8 @@
         "lib": ["ES2022", "DOM", "DOM.Iterable", "ESNext.Disposable"],
         "module": "ESNext",
         "moduleResolution": "Bundler",
+        "jsx": "react-jsx",
         "noEmit": true,
-
         "strict": true,
         "noUncheckedIndexedAccess": true,
         "exactOptionalPropertyTypes": true,
@@ -15,11 +15,10 @@
         "noFallthroughCasesInSwitch": true,
         "noImplicitOverride": true,
         "noPropertyAccessFromIndexSignature": true,
-
         "verbatimModuleSyntax": true,
         "isolatedModules": true,
-
-        "types": ["node"]
+        "types": ["node", "vite/client"]
     },
-    "include": ["**/*.ts"]
+    "include": ["**/*.ts", "**/*.tsx"],
+    "exclude": ["node_modules", "dist", "coverage"]
 }

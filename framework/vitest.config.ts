@@ -1,11 +1,15 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig, mergeConfig } from "vitest/config";
+import viteConfig from "./vite.config";
 
-export default defineConfig({
-    test: {
-        environment: "node",
-        include: ["tests/**/*.test.ts"],
-        globals: false,
-        clearMocks: true,
-        restoreMocks: true,
-    },
-});
+export default mergeConfig(
+    viteConfig,
+    defineConfig({
+        test: {
+            environment: "node",
+            include: ["tests/**/*.test.{ts,tsx}"],
+            globals: false,
+            clearMocks: true,
+            restoreMocks: true,
+        },
+    }),
+);
