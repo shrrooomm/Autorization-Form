@@ -1,5 +1,6 @@
 import { validateEmail, validatePassword } from "./src/validation";
 import { checkCredentials, TEST_USER } from "./src/auth";
+import { AUTH_STORAGE_KEY, clearAuthData, saveAuthData, getSavedEmail } from "./src/storage";
 
 function getRequiredElement<T extends HTMLElement>(id: string, elementType: new () => T): T {
     const element = document.getElementById(id);
@@ -31,8 +32,6 @@ const logoutButton = getRequiredElement("logout-button", HTMLButtonElement);
 
 const fireworks = getRequiredElement("fireworks", HTMLDivElement);
 
-const AUTH_STORAGE_KEY = "authEmail";
-
 const FIREWORK_COLORS = [
     "#FF1744",
     "#FF9100",
@@ -53,50 +52,10 @@ const fireworksMedia = window.matchMedia(
 
 loginForm.noValidate = true;
 
-function clearAuthData() {
-    try {
-        localStorage.removeItem(AUTH_STORAGE_KEY);
-    } catch (error) {
-        console.warn("Не удалось очистить localStorage:", error);
-    }
+function restoreAuthData(): void {
+    const savedEmail = getSavedEmail();
 
-    try {
-        sessionStorage.removeItem(AUTH_STORAGE_KEY);
-    } catch (error) {
-        console.warn("Не удалось очистить sessionStorage:", error);
-    }
-}
-
-function saveAuthData(email: string, remember: boolean): void {
-    clearAuthData();
-
-    try {
-        const storage = remember ? localStorage : sessionStorage;
-
-        storage.setItem(AUTH_STORAGE_KEY, email);
-    } catch (error) {
-        console.warn("Не удалось сохранить состояние входа:", error);
-    }
-}
-
-function restoreAuthData() {
-    let savedEmail = null;
-
-    try {
-        savedEmail = localStorage.getItem(AUTH_STORAGE_KEY);
-    } catch (error) {
-        console.warn("Не удалось прочитать localStorage:", error);
-    }
-
-    if (savedEmail === null) {
-        try {
-            savedEmail = sessionStorage.getItem(AUTH_STORAGE_KEY);
-        } catch (error) {
-            console.warn("Не удалось прочитать sessionStorage:", error);
-        }
-    }
-
-    if (savedEmail === TEST_USER.email) {
+    if (savedEmail !== null && savedEmail === TEST_USER.email) {
         showUserCard(savedEmail);
     }
 }

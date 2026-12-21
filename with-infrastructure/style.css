@@ -77,6 +77,10 @@ main {
     overflow-wrap: anywhere;
 }
 
+#user-title:focus {
+    outline: none;
+}
+
 h2 {
     text-align: center;
     font-size: 26px;
