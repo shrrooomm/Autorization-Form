@@ -7,11 +7,19 @@ interface PasswordFieldProps {
     value: string;
     error: string;
     inputRef: Ref<HTMLInputElement>;
+    readOnly?: boolean;
     onChange: (value: string) => void;
     onBlur: () => void;
 }
 
-export function PasswordField({ value, error, inputRef, onChange, onBlur }: PasswordFieldProps) {
+export function PasswordField({
+    value,
+    error,
+    inputRef,
+    readOnly = false,
+    onChange,
+    onBlur,
+}: PasswordFieldProps) {
     const [isVisible, setIsVisible] = useState(false);
     const [capsLockEnabled, setCapsLockEnabled] = useState(false);
 
@@ -62,6 +70,7 @@ export function PasswordField({ value, error, inputRef, onChange, onBlur }: Pass
                     autoComplete="current-password"
                     minLength={8}
                     required
+                    readOnly={readOnly}
                     value={value}
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? "password-error" : undefined}
@@ -76,6 +85,7 @@ export function PasswordField({ value, error, inputRef, onChange, onBlur }: Pass
                     type="button"
                     className="toggle-password"
                     id="toggle-password"
+                    disabled={readOnly}
                     aria-label={isVisible ? "Скрыть пароль" : "Показать пароль"}
                     aria-controls="password"
                     onClick={() => {

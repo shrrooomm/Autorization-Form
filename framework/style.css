@@ -713,4 +713,50 @@ footer a:hover {
     input[type="checkbox"]:active {
         transform: none;
     }
+
+    .login-button[aria-busy="true"]::before {
+        display: none;
+        animation: none;
+    }
+}
+
+.login-button[aria-busy="true"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #1d4ed8;
+    cursor: wait;
+}
+
+.login-button[aria-busy="true"]::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: loading-spinner 0.7s linear infinite;
+}
+
+.form-group input[readonly] {
+    background-color: #f1f5f9;
+    cursor: wait;
+}
+
+input[type="checkbox"]:disabled,
+.toggle-password:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes loading-spinner {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }

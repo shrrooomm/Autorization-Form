@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SubmitEvent } from "react";
 
 import { Button } from "./Button";
@@ -8,7 +8,7 @@ import { PasswordField } from "./PasswordField";
 import { SocialButton } from "./SocialButton";
 
 import { validateEmail, validatePassword } from "../validation";
-import { checkCredentials } from "../auth";
+import { loginRequest } from "../services/authService";
 import { useAuthStore } from "../store/authStore";
 
 interface LoginFormProps {
@@ -24,10 +24,20 @@ export function LoginForm({ focusEmail = false }: LoginFormProps) {
     const [passwordError, setPasswordError] = useState("");
     const [authError, setAuthError] = useState("");
 
+    const [isLoading, setIsLoading] = useState(false);
+
     const emailRef = useRef<HTMLInputElement>(null);
     const passwordRef = useRef<HTMLInputElement>(null);
 
+    const requestRef = useRef<AbortController | null>(null);
+
     const login = useAuthStore((state) => state.login);
+
+    useEffect(() => {
+        return () => {
+            requestRef.current?.abort();
+        };
+    }, []);
 
     function getEmailError(value: string): string {
         return validateEmail(value.trim(), emailRef.current?.validity.typeMismatch ?? false);
@@ -55,8 +65,45 @@ export function LoginForm({ focusEmail = false }: LoginFormProps) {
         }
     }
 
+    async function submitLogin(normalizedEmail: string): Promise<void> {
+        const controller = new AbortController();
+
+        requestRef.current = controller;
+
+        setIsLoading(true);
+
+        try {
+            const user = await loginRequest(normalizedEmail, password, controller.signal);
+
+            if (!controller.signal.aborted) {
+                login(user.email, remember);
+            }
+        } catch (error) {
+            if (controller.signal.aborted) {
+                return;
+            }
+
+            if (error instanceof TypeError) {
+                setAuthError("Не удалось подключиться к серверу");
+            } else if (error instanceof Error) {
+                setAuthError(error.message);
+            } else {
+                setAuthError("Произошла неизвестная ошибка");
+            }
+        } finally {
+            if (!controller.signal.aborted) {
+                setIsLoading(false);
+                requestRef.current = null;
+            }
+        }
+    }
+
     function handleLogin(event: SubmitEvent<HTMLFormElement>): void {
         event.preventDefault();
+
+        if (requestRef.current !== null) {
+            return;
+        }
 
         setAuthError("");
 
@@ -76,14 +123,7 @@ export function LoginForm({ focusEmail = false }: LoginFormProps) {
             return;
         }
 
-        const normalizedEmail = email.trim();
-
-        if (!checkCredentials(normalizedEmail, password)) {
-            setAuthError("Неверная электронная почта или пароль");
-            return;
-        }
-
-        login(normalizedEmail, remember);
+        void submitLogin(email.trim());
     }
 
     return (
@@ -106,6 +146,7 @@ export function LoginForm({ focusEmail = false }: LoginFormProps) {
                     autoComplete="username"
                     autoFocus={focusEmail}
                     required
+                    readOnly={isLoading}
                     value={email}
                     aria-invalid={emailError ? true : undefined}
                     aria-describedby={emailError ? "email-error" : undefined}
@@ -122,6 +163,7 @@ export function LoginForm({ focusEmail = false }: LoginFormProps) {
                 value={password}
                 error={passwordError}
                 inputRef={passwordRef}
+                readOnly={isLoading}
                 onChange={handlePasswordChange}
                 onBlur={() => {
                     setPasswordError(getPasswordError(password));
@@ -132,7 +174,12 @@ export function LoginForm({ focusEmail = false }: LoginFormProps) {
                 {authError}
             </p>
 
-            <Button type="submit" className="login-button">
+            <Button
+                type="submit"
+                className="login-button"
+                isLoading={isLoading}
+                loadingText="Выполняется вход..."
+            >
                 Войти
             </Button>
 
@@ -141,6 +188,7 @@ export function LoginForm({ focusEmail = false }: LoginFormProps) {
                 name="remember"
                 label="Сохранить сессию"
                 checked={remember}
+                disabled={isLoading}
                 onChange={(event) => {
                     setRemember(event.currentTarget.checked);
                 }}
