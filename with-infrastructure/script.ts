@@ -1,7 +1,4 @@
-function getRequiredElement<T extends HTMLElement>(
-    id: string,
-    elementType: new () => T
-): T {
+function getRequiredElement<T extends HTMLElement>(id: string, elementType: new () => T): T {
     const element = document.getElementById(id);
 
     if (!(element instanceof elementType)) {
@@ -58,7 +55,7 @@ const FIREWORK_INTERVAL = 5000;
 const PARTICLE_COUNT = 40;
 
 const fireworksMedia = window.matchMedia(
-    "(min-width: 800px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)"
+    "(min-width: 800px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)",
 );
 
 loginForm.noValidate = true;
@@ -146,7 +143,7 @@ const setPasswordVisibility = (isVisible: boolean): void => {
 
     togglePasswordButton.setAttribute(
         "aria-label",
-        isVisible ? "Скрыть пароль" : "Показать пароль"
+        isVisible ? "Скрыть пароль" : "Показать пароль",
     );
 };
 
@@ -219,8 +216,7 @@ function handleStorageChange(event: StorageEvent): void {
         }
 
         savedEmail =
-            localStorage.getItem(AUTH_STORAGE_KEY) ??
-            sessionStorage.getItem(AUTH_STORAGE_KEY);
+            localStorage.getItem(AUTH_STORAGE_KEY) ?? sessionStorage.getItem(AUTH_STORAGE_KEY);
     } catch (error) {
         console.warn("Не удалось синхронизировать состояние входа:", error);
         return;
@@ -238,7 +234,7 @@ function handleStorageChange(event: StorageEvent): void {
 const showError = (
     input: HTMLInputElement,
     errorElement: HTMLParagraphElement,
-    message: string
+    message: string,
 ): void => {
     errorElement.textContent = message;
 
@@ -346,7 +342,7 @@ function createFirework(x: number, y: number): void {
             {
                 duration,
                 easing: "ease-out",
-            }
+            },
         );
 
         animation.onfinish = () => {

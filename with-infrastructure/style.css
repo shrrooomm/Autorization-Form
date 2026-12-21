@@ -14,7 +14,7 @@ body {
     font-family: Arial, sans-serif;
     font-size: 16px;
     color: #000000;
-    background: linear-gradient(to bottom, #87CEEB, #E0F2FE);
+    background: linear-gradient(to bottom, #87ceeb, #e0f2fe);
 }
 
 header {
@@ -43,7 +43,8 @@ main {
     position: relative;
 }
 
-#login-form, #user-card {
+#login-form,
+#user-card {
     width: 100%;
     max-width: 400px;
     display: flex;
@@ -72,7 +73,7 @@ main {
 .user-email {
     font-size: 18px;
     font-weight: 600;
-    color: #1D4ED8;
+    color: #1d4ed8;
     overflow-wrap: anywhere;
 }
 
@@ -110,51 +111,53 @@ h2 {
     font-family: inherit;
     font-size: 16px;
     color: #000000;
-    background-color: #FFFFFF;
-    border: 1px solid #7C8CA1;
+    background-color: #ffffff;
+    border: 1px solid #7c8ca1;
     border-radius: 10px;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
 }
 
 .form-group input::placeholder {
-    color: #64748B;
+    color: #64748b;
     font-size: 15px;
 }
 
 .form-group input:focus {
-    border-color: #2563EB;
+    border-color: #2563eb;
 }
 
 form:not([novalidate]) .form-group input:user-invalid,
 .form-group input[aria-invalid="true"] {
-    border-color: #DC2626;
-    background-color: #FEF2F2;
+    border-color: #dc2626;
+    background-color: #fef2f2;
 }
 
 input:focus-visible,
 button:focus-visible,
 a:focus-visible {
-    outline: 2px solid #2563EB;
+    outline: 2px solid #2563eb;
     outline-offset: 3px;
 }
 
 .error-message {
     display: none;
     font-size: 13px;
-    color: #B91C1C;
+    color: #b91c1c;
 }
 
 .auth-error {
     font-size: 14px;
-    color: #B91C1C;
+    color: #b91c1c;
     text-align: center;
     line-height: 1.4;
 }
 
 .auth-error:not(:empty) {
     padding: 12px;
-    background-color: #FEF2F2;
-    border: 1px solid #DC2626;
+    background-color: #fef2f2;
+    border: 1px solid #dc2626;
     border-radius: 10px;
 }
 
@@ -171,26 +174,31 @@ form:not([novalidate]) .form-group:has(input:user-invalid) > .error-message,
     display: block;
 }
 
-.login-button, .logout-button {
+.login-button,
+.logout-button {
     width: 100%;
     padding: 12px 16px;
-    background-color: #2563EB;
-    color: #FFFFFF;
+    background-color: #2563eb;
+    color: #ffffff;
     border: none;
     border-radius: 10px;
     font-family: inherit;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition:
+        background-color 0.2s ease,
+        transform 0.1s ease;
 }
 
-.login-button:hover, .logout-button:hover {
-    background-color: #1D4ED8;
+.login-button:hover,
+.logout-button:hover {
+    background-color: #1d4ed8;
 }
 
-.login-button:active, .logout-button:active {
-    background-color: #1E40AF;
+.login-button:active,
+.logout-button:active {
+    background-color: #1e40af;
     transform: scale(0.98);
 }
 
@@ -213,28 +221,31 @@ input[type="checkbox"] {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #FFFFFF;
-    border: 1px solid #64748B;
+    background-color: #ffffff;
+    border: 1px solid #64748b;
     border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.1s ease;
 }
 
 input[type="checkbox"]:hover {
-    background-color: #EFF6FF;
-    border-color: #2563EB;
+    background-color: #eff6ff;
+    border-color: #2563eb;
 }
 
 input[type="checkbox"]:checked {
-    background-color: #2563EB;
-    border-color: #2563EB;
+    background-color: #2563eb;
+    border-color: #2563eb;
 }
 
 input[type="checkbox"]::before {
     content: "";
     width: 5px;
     height: 10px;
-    border: solid #FFFFFF;
+    border: solid #ffffff;
     border-width: 0 2px 2px 0;
     transform: translateY(-1px) rotate(45deg) scale(0);
     transition: transform 0.2s ease;
@@ -271,7 +282,9 @@ input[type="checkbox"]:active {
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition:
+        background-color 0.2s ease,
+        transform 0.1s ease;
 }
 
 .password-wrapper input[type="text"] + .toggle-password {
@@ -279,11 +292,11 @@ input[type="checkbox"]:active {
 }
 
 .toggle-password:hover {
-    background-color: #EFF6FF;
+    background-color: #eff6ff;
 }
 
 .toggle-password:active {
-    background-color: #DBEAFE;
+    background-color: #dbeafe;
     transform: scale(0.9);
 }
 
@@ -294,7 +307,7 @@ input[type="checkbox"]:active {
 .caps-lock-warning {
     font-size: 13px;
     font-weight: 600;
-    color: #92400E;
+    color: #92400e;
 }
 
 .caps-lock-warning:not(:empty) {
@@ -322,7 +335,7 @@ input[type="checkbox"]:active {
     align-items: center;
     gap: 12px;
     font-size: 14px;
-    color: #64748B;
+    color: #64748b;
 }
 
 .divider::before,
@@ -330,7 +343,7 @@ input[type="checkbox"]:active {
     content: "";
     flex: 1;
     height: 1px;
-    background-color: #CBD5E1;
+    background-color: #cbd5e1;
 }
 
 .social-buttons {
@@ -347,15 +360,18 @@ input[type="checkbox"]:active {
     align-items: center;
     gap: 6px;
     padding: 12px 6px;
-    background-color: #FFFFFF;
-    border: 1px solid #7C8CA1;
+    background-color: #ffffff;
+    border: 1px solid #7c8ca1;
     border-radius: 10px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
     color: #000000;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.1s ease;
 }
 
 .social-buttons img {
@@ -364,8 +380,8 @@ input[type="checkbox"]:active {
 }
 
 .social-buttons button:hover {
-    background-color: #F1F5F9;
-    border-color: #64748B;
+    background-color: #f1f5f9;
+    border-color: #64748b;
 }
 
 .social-buttons button:active {
@@ -392,14 +408,14 @@ footer nav {
 }
 
 footer a {
-    color: #1D4ED8;
+    color: #1d4ed8;
     text-decoration: underline;
     text-underline-offset: 3px;
     transition: color 0.2s ease;
 }
 
 footer a:hover {
-    color: #1E3A8A;
+    color: #1e3a8a;
 }
 
 .clouds {
@@ -495,14 +511,16 @@ footer a:hover {
         transform: translate(20px, -28%) rotate(5deg);
     }
 
-    32%, 100% {
+    32%,
+    100% {
         top: 100%;
         transform: translate(0, 0) rotate(0deg);
     }
 }
 
 @media (max-width: 799px) {
-    .flying-object, .fireworks {
+    .flying-object,
+    .fireworks {
         display: none;
     }
 }
@@ -520,7 +538,8 @@ footer a:hover {
         padding: 16px;
     }
 
-    #login-form, #user-card {
+    #login-form,
+    #user-card {
         padding: 24px 20px;
         gap: 14px;
     }
@@ -542,11 +561,11 @@ footer a:hover {
     }
 
     .password-wrapper input {
-    padding-right: 46px;
+        padding-right: 46px;
     }
 
     .toggle-password::before {
-    background-size: 20px 20px;
+        background-size: 20px 20px;
     }
 
     .form-group input::placeholder {
@@ -585,7 +604,8 @@ footer a:hover {
         padding: 12px;
     }
 
-    #login-form, #user-card {
+    #login-form,
+    #user-card {
         padding: 20px 12px;
         gap: 12px;
     }
@@ -650,8 +670,8 @@ footer a:hover {
     }
 
     .fireworks {
-    display: none;
-}
+        display: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -659,7 +679,8 @@ footer a:hover {
         animation-play-state: paused;
     }
 
-    .flying-object, .fireworks {
+    .flying-object,
+    .fireworks {
         display: none;
     }
 

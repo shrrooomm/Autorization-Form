@@ -1,149 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Форма авторизации</title>
-    <link rel="stylesheet" href="style.css">
-    <script type="module" src="./script.ts"></script>
-</head>
-<body>
-    <div class="clouds" aria-hidden="true">
-        <div class="cloud" style="--top: 5%;  --size: 180px; --speed: 55s; --delay: -10s;"></div>
-        <div class="cloud" style="--top: 12%; --size: 120px; --speed: 75s; --delay: -58s;"></div>
-        <div class="cloud" style="--top: 20%; --size: 250px; --speed: 42s; --delay: -15s;"></div>
-        <div class="cloud" style="--top: 28%; --size: 150px; --speed: 65s; --delay: -52s;"></div>
-        <div class="cloud" style="--top: 36%; --size: 100px; --speed: 80s; --delay: -20s;"></div>
-        <div class="cloud" style="--top: 43%; --size: 230px; --speed: 45s; --delay: -38s;"></div>
-        <div class="cloud" style="--top: 51%; --size: 160px; --speed: 60s; --delay: -12s;"></div>
-        <div class="cloud" style="--top: 58%; --size: 260px; --speed: 40s; --delay: -28s;"></div>
-        <div class="cloud" style="--top: 66%; --size: 130px; --speed: 70s; --delay: -48s;"></div>
-        <div class="cloud" style="--top: 73%; --size: 190px; --speed: 50s; --delay: -16s;"></div>
-        <div class="cloud" style="--top: 81%; --size: 110px; --speed: 85s; --delay: -65s;"></div>
-        <div class="cloud" style="--top: 87%; --size: 220px; --speed: 48s; --delay: -8s;"></div>
-        <div class="cloud" style="--top: 3%;  --size: 140px; --speed: 68s; --delay: -43s;"></div>
-        <div class="cloud" style="--top: 16%; --size: 200px; --speed: 48s; --delay: -44s;"></div>
-        <div class="cloud" style="--top: 32%; --size: 170px; --speed: 58s; --delay: -21s;"></div>
-        <div class="cloud" style="--top: 55%; --size: 120px; --speed: 78s; --delay: -36s;"></div>
-        <div class="cloud" style="--top: 76%; --size: 240px; --speed: 43s; --delay: -37s;"></div>
-        
-        <img class="flying-object balloon-left" src="images/balloon.svg" alt="">
-        <img class="flying-object balloon-right" src="images/balloon.svg" alt="">
-        <img class="flying-object secret-photo" src="images/semyon.svg" alt="">
-    </div>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Форма авторизации</title>
+        <link rel="stylesheet" href="style.css" />
+        <script type="module" src="./script.ts"></script>
+    </head>
+    <body>
+        <div class="clouds" aria-hidden="true">
+            <div class="cloud" style="--top: 5%; --size: 180px; --speed: 55s; --delay: -10s"></div>
+            <div class="cloud" style="--top: 12%; --size: 120px; --speed: 75s; --delay: -58s"></div>
+            <div class="cloud" style="--top: 20%; --size: 250px; --speed: 42s; --delay: -15s"></div>
+            <div class="cloud" style="--top: 28%; --size: 150px; --speed: 65s; --delay: -52s"></div>
+            <div class="cloud" style="--top: 36%; --size: 100px; --speed: 80s; --delay: -20s"></div>
+            <div class="cloud" style="--top: 43%; --size: 230px; --speed: 45s; --delay: -38s"></div>
+            <div class="cloud" style="--top: 51%; --size: 160px; --speed: 60s; --delay: -12s"></div>
+            <div class="cloud" style="--top: 58%; --size: 260px; --speed: 40s; --delay: -28s"></div>
+            <div class="cloud" style="--top: 66%; --size: 130px; --speed: 70s; --delay: -48s"></div>
+            <div class="cloud" style="--top: 73%; --size: 190px; --speed: 50s; --delay: -16s"></div>
+            <div class="cloud" style="--top: 81%; --size: 110px; --speed: 85s; --delay: -65s"></div>
+            <div class="cloud" style="--top: 87%; --size: 220px; --speed: 48s; --delay: -8s"></div>
+            <div class="cloud" style="--top: 3%; --size: 140px; --speed: 68s; --delay: -43s"></div>
+            <div class="cloud" style="--top: 16%; --size: 200px; --speed: 48s; --delay: -44s"></div>
+            <div class="cloud" style="--top: 32%; --size: 170px; --speed: 58s; --delay: -21s"></div>
+            <div class="cloud" style="--top: 55%; --size: 120px; --speed: 78s; --delay: -36s"></div>
+            <div class="cloud" style="--top: 76%; --size: 240px; --speed: 43s; --delay: -37s"></div>
 
-    <header>
-        <h1>Форма авторизации</h1>
-    </header>
+            <img class="flying-object balloon-left" src="images/balloon.svg" alt="" />
+            <img class="flying-object balloon-right" src="images/balloon.svg" alt="" />
+            <img class="flying-object secret-photo" src="images/semyon.svg" alt="" />
+        </div>
 
-    <main>
-        <div class="fireworks" id="fireworks" aria-hidden="true"></div>
-        <form id="login-form" method="post" aria-labelledby="login-title">
-            <h2 id="login-title">Вход</h2>
+        <header>
+            <h1>Форма авторизации</h1>
+        </header>
 
-            <div class="form-group">
-                <label for="email">
-                    Логин (email):
-                    <span class="required-text" aria-hidden="true">
-                        обязательное поле
-                    </span>
-                </label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="example@gmail.com"
-                    autocomplete="username"
-                    required
-                    >
-                
+        <main>
+            <div class="fireworks" id="fireworks" aria-hidden="true"></div>
+            <form id="login-form" method="post" aria-labelledby="login-title">
+                <h2 id="login-title">Вход</h2>
+
+                <div class="form-group">
+                    <label for="email">
+                        Логин (email):
+                        <span class="required-text" aria-hidden="true"> обязательное поле </span>
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                        autocomplete="username"
+                        required
+                    />
+
                     <p class="error-message" id="email-error">
                         Введите электронную почту в формате example@mail.ru
                     </p>
-            </div>
-            
-            <div class="form-group">
-    <label for="password">
-        Пароль:
-        <span class="required-text" aria-hidden="true">
-            обязательное поле
-        </span>
-    </label>
+                </div>
 
-    <div class="password-wrapper">
-        <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Не менее 8 символов"
-            autocomplete="current-password"
-            minlength="8"
-            required
-        >
+                <div class="form-group">
+                    <label for="password">
+                        Пароль:
+                        <span class="required-text" aria-hidden="true"> обязательное поле </span>
+                    </label>
 
-        <button
-            type="button"
-            class="toggle-password"
-            id="toggle-password"
-            aria-label="Показать пароль"
-            aria-controls="password"
-        ></button>
-    </div>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Не менее 8 символов"
+                            autocomplete="current-password"
+                            minlength="8"
+                            required
+                        />
 
-    <p class="error-message" id="password-error">
-        Введите пароль длиной не менее 8 символов
-    </p>
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="toggle-password"
+                            aria-label="Показать пароль"
+                            aria-controls="password"
+                        ></button>
+                    </div>
 
-    <p class="caps-lock-warning" id="caps-lock-warning" role="status"></p>
-</div>
+                    <p class="error-message" id="password-error">
+                        Введите пароль длиной не менее 8 символов
+                    </p>
 
-            <p class="auth-error" id="auth-error" role="alert"></p>
-            <button type="submit" class="login-button">Войти</button>
+                    <p class="caps-lock-warning" id="caps-lock-warning" role="status"></p>
+                </div>
 
-            <div class="remember-login">
-                <input type="checkbox" id="remember" name="remember">
-                <label for="remember">Сохранить сессию</label>
-            </div>
+                <p class="auth-error" id="auth-error" role="alert"></p>
+                <button type="submit" class="login-button">Войти</button>
 
-            <p class="divider">или</p>
+                <div class="remember-login">
+                    <input type="checkbox" id="remember" name="remember" />
+                    <label for="remember">Сохранить сессию</label>
+                </div>
 
-            <div class="social-buttons">
-                <button type="button" aria-label="Вход через Google">
-                    <img src="icons/google.svg" alt="" width="20" height="20">
-                    Google
-                </button>
-                <button type="button" aria-label="Вход через GitHub">
-                    <img src="icons/github.svg" alt="" width="20" height="20">
-                    GitHub
-                </button>
-                <button type="button" aria-label="Вход через Apple ID">
-                    <img src="icons/apple.svg" alt="" width="20" height="20">
-                    Apple ID
-                </button>
-            </div>
-        </form>
+                <p class="divider">или</p>
 
-        <section id="user-card" aria-labelledby="user-title" hidden>
-            <h2 id="user-title" tabindex="-1">Добро пожаловать!</h2>
-            <p>Вы успешно вошли в аккаунт</p>
-            <p class="user-email" id="user-email"></p>
-            <button type="button" class="logout-button" id="logout-button">
-                Выйти
-            </button>
-        </section>
+                <div class="social-buttons">
+                    <button type="button" aria-label="Вход через Google">
+                        <img src="icons/google.svg" alt="" width="20" height="20" />
+                        Google
+                    </button>
+                    <button type="button" aria-label="Вход через GitHub">
+                        <img src="icons/github.svg" alt="" width="20" height="20" />
+                        GitHub
+                    </button>
+                    <button type="button" aria-label="Вход через Apple ID">
+                        <img src="icons/apple.svg" alt="" width="20" height="20" />
+                        Apple ID
+                    </button>
+                </div>
+            </form>
 
-    </main>
-    
-    <footer>
-        <p>
-            <strong>Форма авторизации © 2026</strong>
-            <span>Никакие права не защищены</span>
-        </p>
+            <section id="user-card" aria-labelledby="user-title" hidden>
+                <h2 id="user-title" tabindex="-1">Добро пожаловать!</h2>
+                <p>Вы успешно вошли в аккаунт</p>
+                <p class="user-email" id="user-email"></p>
+                <button type="button" class="logout-button" id="logout-button">Выйти</button>
+            </section>
+        </main>
 
-        <nav aria-label="Ссылки на ресурсы">
-            <a href="#">Политика конфиденциальности</a>
-            <a href="#">Отправить отзыв</a>
-        </nav>
-    </footer>
-</body>
+        <footer>
+            <p>
+                <strong>Форма авторизации © 2026</strong>
+                <span>Никакие права не защищены</span>
+            </p>
+
+            <nav aria-label="Ссылки на ресурсы">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Отправить отзыв</a>
+            </nav>
+        </footer>
+    </body>
 </html>
