@@ -1,7 +1,7 @@
 {
     "compilerOptions": {
         "target": "ES2022",
-        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "lib": ["ES2022", "DOM", "DOM.Iterable", "ESNext.Disposable"],
         "module": "ESNext",
         "moduleResolution": "Bundler",
         "noEmit": true,
@@ -17,7 +17,9 @@
         "noPropertyAccessFromIndexSignature": true,
 
         "verbatimModuleSyntax": true,
-        "isolatedModules": true
+        "isolatedModules": true,
+
+        "types": ["node"]
     },
     "include": ["**/*.ts"]
 }

@@ -1,3 +1,6 @@
+import { validateEmail, validatePassword } from "./src/validation";
+import { checkCredentials, TEST_USER } from "./src/auth";
+
 function getRequiredElement<T extends HTMLElement>(id: string, elementType: new () => T): T {
     const element = document.getElementById(id);
 
@@ -28,16 +31,6 @@ const logoutButton = getRequiredElement("logout-button", HTMLButtonElement);
 
 const fireworks = getRequiredElement("fireworks", HTMLDivElement);
 
-interface UserCredentials {
-    email: string;
-    password: string;
-}
-
-const TEST_USER: UserCredentials = {
-    email: "volkov@gmail.com",
-    password: "JavaScript123",
-};
-
 const AUTH_STORAGE_KEY = "authEmail";
 
 const FIREWORK_COLORS = [
@@ -59,36 +52,6 @@ const fireworksMedia = window.matchMedia(
 );
 
 loginForm.noValidate = true;
-
-const validateEmail = (email: string, typeMismatch = false): string => {
-    if (!email) {
-        return "Введите электронную почту";
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (typeMismatch || !emailPattern.test(email)) {
-        return "Введите электронную почту в формате example@mail.ru";
-    }
-
-    return "";
-};
-
-const validatePassword = (password: string, minLength: number): string => {
-    if (!password) {
-        return "Введите пароль";
-    }
-
-    if (password.length < minLength) {
-        return `Пароль должен содержать не менее ${minLength} символов`;
-    }
-
-    return "";
-};
-
-const checkCredentials = (email: string, password: string): boolean => {
-    return email === TEST_USER.email && password === TEST_USER.password;
-};
 
 function clearAuthData() {
     try {
