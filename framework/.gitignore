@@ -1,0 +1,26 @@
+# Зависимости
+node_modules/
+.pnpm-store/
+
+# Результаты сборки
+dist/
+
+# Результаты тестирования
+coverage/
+
+# Кэш инструментов
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# Логи
+*.log
+
+# Переменные окружения
+.env
+.env.*
+!.env.example
+
+# Системные файлы
+.DS_Store
+Thumbs.db
