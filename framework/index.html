@@ -3,115 +3,15 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
         <title>Форма авторизации</title>
-        <link rel="stylesheet" href="style.css" />
-        <script type="module" src="./src/main.tsx"></script>
-        <script type="module" src="./script.ts"></script>
+
+        <link rel="stylesheet" href="./style.css" />
     </head>
+
     <body>
         <div id="root"></div>
 
-        <main>
-            <div class="fireworks" id="fireworks" aria-hidden="true"></div>
-            <form id="login-form" method="post" aria-labelledby="login-title">
-                <h2 id="login-title">Вход</h2>
-
-                <div class="form-group">
-                    <label for="email">
-                        Логин (email):
-                        <span class="required-text" aria-hidden="true"> обязательное поле </span>
-                    </label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="example@gmail.com"
-                        autocomplete="username"
-                        required
-                    />
-
-                    <p class="error-message" id="email-error">
-                        Введите электронную почту в формате example@mail.ru
-                    </p>
-                </div>
-
-                <div class="form-group">
-                    <label for="password">
-                        Пароль:
-                        <span class="required-text" aria-hidden="true"> обязательное поле </span>
-                    </label>
-
-                    <div class="password-wrapper">
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Не менее 8 символов"
-                            autocomplete="current-password"
-                            minlength="8"
-                            required
-                        />
-
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            id="toggle-password"
-                            aria-label="Показать пароль"
-                            aria-controls="password"
-                        ></button>
-                    </div>
-
-                    <p class="error-message" id="password-error">
-                        Введите пароль длиной не менее 8 символов
-                    </p>
-
-                    <p class="caps-lock-warning" id="caps-lock-warning" role="status"></p>
-                </div>
-
-                <p class="auth-error" id="auth-error" role="alert"></p>
-                <button type="submit" class="login-button">Войти</button>
-
-                <div class="remember-login">
-                    <input type="checkbox" id="remember" name="remember" />
-                    <label for="remember">Сохранить сессию</label>
-                </div>
-
-                <p class="divider">или</p>
-
-                <div class="social-buttons">
-                    <button type="button" aria-label="Вход через Google">
-                        <img src="icons/google.svg" alt="" width="20" height="20" />
-                        Google
-                    </button>
-                    <button type="button" aria-label="Вход через GitHub">
-                        <img src="icons/github.svg" alt="" width="20" height="20" />
-                        GitHub
-                    </button>
-                    <button type="button" aria-label="Вход через Apple ID">
-                        <img src="icons/apple.svg" alt="" width="20" height="20" />
-                        Apple ID
-                    </button>
-                </div>
-            </form>
-
-            <section id="user-card" aria-labelledby="user-title" hidden>
-                <h2 id="user-title" tabindex="-1">Добро пожаловать!</h2>
-                <p>Вы успешно вошли в аккаунт</p>
-                <p class="user-email" id="user-email"></p>
-                <button type="button" class="logout-button" id="logout-button">Выйти</button>
-            </section>
-        </main>
-
-        <footer>
-            <p>
-                <strong>Форма авторизации © 2026</strong>
-                <span>Никакие права не защищены</span>
-            </p>
-
-            <nav aria-label="Ссылки на ресурсы">
-                <a href="#">Политика конфиденциальности</a>
-                <a href="#">Отправить отзыв</a>
-            </nav>
-        </footer>
+        <script type="module" src="./src/main.tsx"></script>
     </body>
 </html>
